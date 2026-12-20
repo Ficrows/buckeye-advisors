@@ -1,4 +1,13 @@
 
+:root {
+    --red: #ba0c2f;
+    --dark-red: #8f0925;
+    --dark: #202124;
+    --gray: #666666;
+    --light: #f6f6f7;
+    --white: #ffffff;
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -11,122 +20,266 @@ html {
 
 body {
     font-family: Arial, Helvetica, sans-serif;
-    color: #252525;
-    background: #ffffff;
-    line-height: 1.6;
+    color: var(--dark);
+    line-height: 1.7;
 }
 
-header {
-    background: #ffffff;
-    padding: 22px 8%;
+a {
+    text-decoration: none;
+}
+
+.navbar {
+    min-height: 85px;
+    padding: 0 8%;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    background: var(--white);
     border-bottom: 1px solid #eeeeee;
 }
 
-header h1 {
-    color: #ba0c2f;
-    font-size: 24px;
+.logo {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--dark);
 }
 
-nav {
+.logo span {
+    color: var(--red);
+}
+
+.navbar nav {
     display: flex;
-    gap: 28px;
+    align-items: center;
+    gap: 32px;
 }
 
-nav a {
-    color: #333333;
-    text-decoration: none;
+.navbar nav a {
+    color: var(--dark);
+    font-size: 14px;
     font-weight: 600;
 }
 
-nav a:hover {
-    color: #ba0c2f;
+.navbar nav a:hover {
+    color: var(--red);
 }
 
-main section {
-    padding: 85px 10%;
+.navbar nav .nav-button {
+    color: var(--white);
+    background: var(--red);
+    padding: 11px 20px;
+    border-radius: 4px;
 }
 
-main section:first-child {
-    background: #252525;
-    color: #ffffff;
-    text-align: center;
-    padding: 120px 10%;
+.hero {
+    min-height: 620px;
+    padding: 110px 10%;
+    display: flex;
+    align-items: center;
+    background:
+        linear-gradient(90deg, rgba(20,20,22,.96), rgba(20,20,22,.78)),
+        url("https://images.unsplash.com/photo-1562774053-701939374585?w=1800")
+        center/cover no-repeat;
+    color: var(--white);
 }
 
-main section:first-child h2 {
-    font-size: 48px;
+.hero-content {
     max-width: 750px;
-    margin: 0 auto 20px;
-    line-height: 1.2;
 }
 
-main section:first-child p {
-    max-width: 650px;
-    margin: 0 auto 30px;
-    color: #dddddd;
-    font-size: 18px;
-}
-
-main section:first-child a {
-    display: inline-block;
-    background: #ba0c2f;
-    color: #ffffff;
-    padding: 14px 28px;
-    border-radius: 5px;
-    text-decoration: none;
-    font-weight: bold;
-}
-
-main section:first-child a:hover {
-    background: #920923;
-}
-
-main section h2 {
-    color: #ba0c2f;
-    font-size: 32px;
+.eyebrow {
+    color: var(--red);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 3px;
     margin-bottom: 18px;
 }
 
-main section p,
-main section li {
-    font-size: 17px;
+.hero .eyebrow {
+    color: #ff718c;
 }
 
-main section ul {
-    padding-left: 22px;
+.hero h1 {
+    font-size: clamp(48px, 7vw, 78px);
+    line-height: 1.08;
+    margin-bottom: 25px;
 }
 
-#services {
-    background: #f5f5f5;
+.hero h1 span {
+    color: #ff718c;
+}
+
+.hero-description {
+    color: #e0e0e0;
+    font-size: 18px;
+    max-width: 620px;
+    margin-bottom: 35px;
+}
+
+.primary-button {
+    display: inline-block;
+    padding: 15px 28px;
+    background: var(--red);
+    color: var(--white);
+    font-weight: 700;
+    border-radius: 4px;
+    transition: .2s ease;
+}
+
+.primary-button:hover {
+    background: var(--dark-red);
+    transform: translateY(-2px);
+}
+
+.section {
+    padding: 100px 10%;
+}
+
+.section-heading {
+    max-width: 650px;
+    margin-bottom: 35px;
+}
+
+.section-heading h2,
+.contact h2 {
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.2;
+    color: var(--dark);
+}
+
+.about > p {
+    max-width: 800px;
+    color: var(--gray);
+    font-size: 18px;
+}
+
+.services {
+    background: var(--light);
+}
+
+.service-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.service-card {
+    background: var(--white);
+    padding: 32px;
+    border: 1px solid #eeeeee;
+    border-radius: 7px;
+    transition: .2s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,.07);
+}
+
+.service-card span,
+.process-grid span {
+    display: inline-block;
+    color: var(--red);
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.service-card h3,
+.process-grid h3 {
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.service-card p,
+.process-grid p {
+    color: var(--gray);
+    font-size: 15px;
+}
+
+.process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+}
+
+.process-grid article {
+    border-top: 3px solid var(--red);
+    padding-top: 25px;
+}
+
+.contact {
+    text-align: center;
+    background: var(--dark);
+    color: var(--white);
+}
+
+.contact h2 {
+    color: var(--white);
+    margin-bottom: 18px;
+}
+
+.contact > p:not(.eyebrow) {
+    color: #cccccc;
+    margin-bottom: 30px;
 }
 
 footer {
-    background: #252525;
-    color: #ffffff;
+    padding: 35px 8%;
     text-align: center;
-    padding: 25px;
+    background: #171717;
+    color: #cccccc;
 }
 
-@media (max-width: 700px) {
-    header {
-        flex-direction: column;
-        gap: 15px;
+footer .logo {
+    display: inline-block;
+    color: var(--white);
+    margin-bottom: 12px;
+}
+
+footer p {
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+@media (max-width: 900px) {
+    .service-grid {
+        grid-template-columns: repeat(2, 1fr);
     }
 
-    nav {
+    .navbar {
+        padding: 20px 5%;
+        flex-direction: column;
+        gap: 18px;
+    }
+}
+
+@media (max-width: 600px) {
+    .navbar nav {
         gap: 15px;
         flex-wrap: wrap;
         justify-content: center;
     }
 
-    main section:first-child h2 {
-        font-size: 34px;
+    .navbar nav a {
+        font-size: 12px;
     }
 
-    main section {
-        padding: 60px 7%;
+    .hero {
+        min-height: 550px;
+        padding: 85px 7%;
+    }
+
+    .hero-description {
+        font-size: 16px;
+    }
+
+    .section {
+        padding: 70px 7%;
+    }
+
+    .service-grid,
+    .process-grid {
+        grid-template-columns: 1fr;
     }
 }
