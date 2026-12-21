@@ -352,12 +352,14 @@ img {
 
 .founder-image img {
     width: 100%;
-    aspect-ratio: 4 / 5;
-    object-fit: cover;
-    object-position: center top;
+    height: auto;
+    aspect-ratio: auto;
+    object-fit: contain;
+    object-position: center;
     border-radius: 5px;
-    box-shadow: 20px 20px 0 #e8dfd0;
+    box-shadow: 15px 15px 0 #e8dfd0;
 }
+
 
 .founder-content h2 {
     font-family: 'Playfair Display', serif;
