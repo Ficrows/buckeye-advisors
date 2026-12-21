@@ -222,6 +222,55 @@ img {
     letter-spacing: 0.5px;
 }
 
+/* ROTATING MOTIVATIONAL QUOTES */
+
+.quote-section {
+    background: var(--cream);
+    padding: 75px 10%;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+}
+
+.quote-container {
+    max-width: 950px;
+    margin: 0 auto;
+}
+
+.quote-section .eyebrow {
+    margin-bottom: 25px;
+}
+
+#rotating-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(25px, 3.5vw, 39px);
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--navy);
+    min-height: 115px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+#rotating-quote.quote-fade-out {
+    opacity: 0;
+    transform: translateY(10px);
+}
+
+#rotating-quote.quote-fade-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.quote-indicator {
+    width: 45px;
+    height: 2px;
+    background: var(--gold);
+    margin: 25px auto 0;
+}
+
 /* GENERAL SECTIONS */
 
 .section {
@@ -359,7 +408,6 @@ img {
     border-radius: 5px;
     box-shadow: 15px 15px 0 #e8dfd0;
 }
-
 
 .founder-content h2 {
     font-family: 'Playfair Display', serif;
@@ -530,6 +578,15 @@ footer .copyright {
 
     .section {
         padding: 70px 7%;
+    }
+
+    .quote-section {
+        padding: 60px 7%;
+    }
+
+    #rotating-quote {
+        font-size: 27px;
+        min-height: 150px;
     }
 
     .service-grid,
