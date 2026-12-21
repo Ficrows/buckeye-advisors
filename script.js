@@ -2,6 +2,33 @@
 document.addEventListener("DOMContentLoaded", () => {
     console.log("Buckeye Advisors website loaded.");
 
+    // MOBILE NAVIGATION
+
+    const menuButton = document.querySelector(".nav-toggle");
+    const navigation = document.getElementById("main-navigation");
+
+    if (menuButton && navigation) {
+        menuButton.addEventListener("click", () => {
+            const isOpen = navigation.classList.toggle("open");
+
+            menuButton.classList.toggle("active", isOpen);
+            menuButton.setAttribute("aria-expanded", String(isOpen));
+            menuButton.setAttribute(
+                "aria-label",
+                isOpen ? "Close navigation menu" : "Open navigation menu"
+            );
+        });
+
+        navigation.querySelectorAll("a").forEach(link => {
+            link.addEventListener("click", () => {
+                navigation.classList.remove("open");
+                menuButton.classList.remove("active");
+                menuButton.setAttribute("aria-expanded", "false");
+                menuButton.setAttribute("aria-label", "Open navigation menu");
+            });
+        });
+    }
+
     // SMOOTH SCROLLING NAVIGATION
 
     document.querySelectorAll('a[href^="#"]').forEach(link => {
