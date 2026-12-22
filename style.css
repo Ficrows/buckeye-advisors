@@ -797,11 +797,117 @@ footer .copyright {
     }
 }
 
+/* ACCESSIBILITY */
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
     *::after {
         scroll-behavior: auto !important;
         transition-duration: 0.01ms !important;
+    }
+}
+
+/* =========================================
+   LEGAL PAGES — SHARED LAYOUT
+   Privacy Policy and Terms of Service
+========================================= */
+
+.legal-page main {
+    width: 100%;
+}
+
+.legal-page main .legal-content {
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 95px 7%;
+}
+
+.legal-page .section-heading {
+    width: 100%;
+    max-width: none;
+    margin-bottom: 55px;
+}
+
+.legal-page .section-heading h2 {
+    font-size: clamp(36px, 4vw, 46px);
+}
+
+.legal-page .legal-introduction {
+    width: 100%;
+    margin-bottom: 45px;
+}
+
+.legal-page .legal-section {
+    width: 100%;
+    margin-bottom: 38px;
+}
+
+.legal-page .legal-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-weight: 600;
+    color: var(--navy);
+    margin-bottom: 13px;
+}
+
+.legal-page .legal-section p,
+.legal-page .legal-introduction p {
+    width: 100%;
+    max-width: none;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.95;
+    margin-bottom: 0;
+}
+
+.legal-page .legal-return {
+    margin-top: 65px;
+}
+
+.legal-page .legal-return .primary-button {
+    display: inline-flex;
+}
+
+/* TABLET LEGAL PAGES */
+
+@media (max-width: 950px) {
+    .legal-page main .legal-content {
+        padding: 80px 7%;
+    }
+}
+
+/* MOBILE LEGAL PAGES */
+
+@media (max-width: 650px) {
+    .legal-page main .legal-content {
+        padding: 55px 7%;
+    }
+
+    .legal-page .section-heading {
+        margin-bottom: 38px;
+    }
+
+    .legal-page .legal-introduction {
+        margin-bottom: 32px;
+    }
+
+    .legal-page .legal-section {
+        margin-bottom: 30px;
+    }
+
+    .legal-page .legal-section h3 {
+        font-size: 21px;
+    }
+
+    .legal-page .legal-section p,
+    .legal-page .legal-introduction p {
+        font-size: 14px;
+        line-height: 1.85;
+    }
+
+    .legal-page .legal-return {
+        margin-top: 45px;
     }
 }
