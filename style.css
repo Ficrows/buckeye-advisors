@@ -418,15 +418,15 @@ img {
 .founder {
     background: var(--cream);
     display: grid;
-    grid-template-columns: 0.85fr 1.15fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
     align-items: center;
-    gap: 75px;
+    gap: clamp(35px, 4vw, 60px);
 }
 
 .founder-image {
-    max-width: 420px;
     width: 100%;
-    justify-self: center;
+    max-width: none;
+    justify-self: stretch;
 }
 
 .founder-image img {
@@ -437,6 +437,10 @@ img {
     object-position: center;
     border-radius: 5px;
     box-shadow: 15px 15px 0 #e8dfd0;
+}
+
+.founder-content {
+    min-width: 0;
 }
 
 .founder-content h2 {
@@ -557,9 +561,20 @@ footer .copyright {
     .service-grid {
         grid-template-columns: repeat(2, 1fr);
     }
+}
 
+/* TABLET AND SMALL LAPTOP FOUNDER LAYOUT */
+
+@media (max-width: 1050px) {
     .founder {
-        gap: 40px;
+        grid-template-columns: 1fr;
+        align-items: start;
+        gap: 35px;
+    }
+
+    .founder-image {
+        max-width: 520px;
+        justify-self: center;
     }
 }
 
@@ -606,64 +621,179 @@ footer .copyright {
     }
 }
 
+/* COMPACT MOBILE LAYOUT */
+
 @media (max-width: 650px) {
     .hero {
-        min-height: 560px;
-        padding: 85px 7%;
+        min-height: auto;
+        padding: 65px 7% 55px;
     }
 
     .hero h1 {
-        font-size: 46px;
+        font-size: clamp(38px, 10vw, 46px);
+        line-height: 1.12;
+        margin-bottom: 18px;
+    }
+
+    .hero .eyebrow {
+        margin-bottom: 14px;
     }
 
     .hero-description {
         font-size: 14px;
+        line-height: 1.7;
     }
 
     .hero-actions {
         align-items: stretch;
         flex-direction: column;
+        gap: 11px;
+        margin-top: 23px;
     }
 
     .hero-actions a {
         width: 100%;
+        padding: 13px 20px;
     }
 
-    .section {
-        padding: 70px 7%;
+    .hero-note {
+        margin-top: 20px;
     }
 
     .quote-section {
-        padding: 60px 7%;
+        padding: 38px 7%;
+    }
+
+    .quote-section .eyebrow {
+        margin-bottom: 12px;
     }
 
     #rotating-quote {
-        font-size: 27px;
-        min-height: 150px;
+        font-size: 25px;
+        line-height: 1.4;
+        min-height: 95px;
     }
 
-    .service-grid,
-    .process-grid {
-        grid-template-columns: 1fr;
+    .section {
+        padding: 55px 7%;
     }
 
-    .founder {
-        grid-template-columns: 1fr;
-        gap: 45px;
-    }
-
-    .founder-image {
-        max-width: 310px;
+    .section-heading {
+        margin-bottom: 25px;
     }
 
     .section-heading h2,
     .founder h2,
     .contact h2 {
-        font-size: 34px;
+        font-size: 31px;
+        margin-bottom: 14px;
+    }
+
+    .about > p,
+    .transparency > p {
+        font-size: 14px;
+        line-height: 1.75;
+        margin-bottom: 13px;
+    }
+
+    .services .section-heading {
+        margin-bottom: 28px;
+    }
+
+    .service-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .service-card {
+        min-height: auto;
+        padding: 23px 22px;
+    }
+
+    .service-card span,
+    .process-grid article span {
+        margin-bottom: 12px;
+    }
+
+    .service-card h3,
+    .process-grid h3 {
+        font-size: 19px;
+        margin-bottom: 7px;
+    }
+
+    .service-card p,
+    .process-grid p {
+        font-size: 13px;
+        line-height: 1.7;
+    }
+
+    .process .section-heading {
+        margin-bottom: 28px;
+    }
+
+    .process-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .process-grid article {
+        padding-top: 16px;
+    }
+
+    .founder {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .founder-image {
+        max-width: 320px;
+    }
+
+    .founder-image img {
+        box-shadow: 10px 10px 0 #e8dfd0;
+    }
+
+    .founder-content h2 {
+        font-size: 31px;
+        margin-bottom: 16px;
+    }
+
+    .founder-content > p:not(.eyebrow) {
+        font-size: 13px;
+        line-height: 1.75;
+        margin-bottom: 13px;
+    }
+
+    .founder-content .secondary-button {
+        margin-top: 8px;
+    }
+
+    .contact > p:not(.eyebrow) {
+        font-size: 13px;
+        line-height: 1.7;
+        margin-bottom: 22px;
+    }
+
+    footer {
+        padding: 38px 7% 22px;
+    }
+
+    footer .logo {
+        margin-bottom: 12px;
+    }
+
+    footer > p {
+        margin-bottom: 12px;
     }
 
     .footer-links {
-        gap: 15px;
+        gap: 14px;
+        margin: 18px 0;
+    }
+
+    footer .copyright {
+        padding-top: 17px;
+        margin-top: 20px;
     }
 }
 
