@@ -301,13 +301,6 @@ img {
     transform: translateY(0);
 }
 
-.quote-indicator {
-    width: 45px;
-    height: 2px;
-    background: var(--gold);
-    margin: 25px auto 0;
-}
-
 /* GENERAL SECTIONS */
 
 .section {
